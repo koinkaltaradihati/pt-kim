@@ -42,7 +42,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <a href="#" class="flex items-center space-x-3">
-                    <img data-src="assets/logo" src="assets/logo.jpg" alt="Logo PT KIM" class="h-12 w-auto object-contain rounded" onerror="handleImgError(this)">
+                    <img src="assets/logo.jpeg" alt="Logo PT KIM" class="h-12 w-auto object-contain rounded" onerror="resolveImage(this, 'logo')">
                     <div>
                         <span class="block font-extrabold text-kim-navy text-base sm:text-lg leading-tight tracking-tight">PT KOMUNITAS INDONESIA MAJU</span>
                         <span class="block text-[11px] font-semibold text-kim-emerald tracking-wider uppercase" data-i18n="tagline">Membangun Negeri Bersama</span>
@@ -138,7 +138,7 @@
                 </div>
                 <div class="lg:col-span-5 flex justify-center">
                     <div class="bg-white p-8 rounded-3xl shadow-2xl border-4 border-amber-400/80 max-w-sm w-full text-center">
-                        <img data-src="assets/logo" src="assets/logo.jpg" alt="PT Komunitas Indonesia Maju" class="w-full h-auto object-contain mx-auto mb-4" onerror="handleImgError(this)">
+                        <img src="assets/logo.jpeg" alt="PT Komunitas Indonesia Maju" class="w-full h-auto object-contain mx-auto mb-4" onerror="resolveImage(this, 'logo')">
                         <div class="border-t border-slate-100 pt-4">
                             <p class="text-xs font-bold text-slate-400 uppercase tracking-widest" data-i18n="card_reg">Badan Hukum Terdaftar</p>
                             <p class="text-sm font-extrabold text-kim-navy mt-1">NIB: 0412260095726</p>
@@ -261,7 +261,7 @@
             <div class="bg-gradient-to-r from-kim-navy to-kim-blue rounded-3xl p-8 sm:p-10 text-white shadow-xl mb-12 border-2 border-amber-400/60">
                 <div class="grid lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-5">
-                        <img src="assets/sultanan_bulungan.jpg" alt="Datu Rashidin Halun Matba - Kesultanan Bulungan" class="w-full h-72 object-cover rounded-2xl border-2 border-amber-400 shadow-lg" data-src="assets/sultanan_bulungan" onerror="handleImgError(this)">
+                        <img src="assets/sultanan_bulungan.jpg" alt="Datu Rashidin Halun Matba - Kesultanan Bulungan" class="w-full h-72 object-cover rounded-2xl border-2 border-amber-400 shadow-lg" onerror="resolveImage(this, 'sultanan_bulungan')">
                     </div>
                     <div class="lg:col-span-7 space-y-4">
                         <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/40 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" data-i18n="founder_badge">
@@ -280,7 +280,7 @@
             <div class="grid md:grid-cols-3 gap-6">
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
                     <div class="inline-block px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold mb-3" data-i18n="tier1_badge">TINGKAT I • PENDIRI & KOMISARIS</div>
-                    <img src="assets/sultanan_bulungan.jpg" alt="Presiden Komisaris" class="w-28 h-28 object-cover rounded-full mx-auto mb-4 border-4 border-amber-400" data-src="assets/sultanan_bulungan" onerror="handleImgError(this)">
+                    <img src="assets/sultanan_bulungan.jpg" alt="Presiden Komisaris" class="w-28 h-28 object-cover rounded-full mx-auto mb-4 border-4 border-amber-400" onerror="resolveImage(this, 'sultanan_bulungan')">
                     <h4 class="font-extrabold text-kim-navy text-lg">Datu Rashidin Halun Matba</h4>
                     <p class="text-xs font-semibold text-kim-emerald uppercase mt-1" data-i18n="tier1_role">Pendiri & Presiden Komisaris</p>
                     <p class="text-xs text-slate-500 mt-3" data-i18n="tier1_desc">Pemegang visi strategis, pengawasan kebijakan tinggi, dan hubungan kelembagaan nasional.</p>
@@ -288,7 +288,7 @@
 
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
                     <div class="inline-block px-3 py-1 bg-sky-100 text-sky-800 rounded-full text-xs font-bold mb-3" data-i18n="tier2_badge">TINGKAT II • DIREKSI EKSEKUTIF</div>
-                    <img src="assets/tim_eksekutif.jpg" alt="Direktur" class="w-28 h-28 object-cover rounded-full mx-auto mb-4 border-4 border-kim-navy" data-src="assets/tim_eksekutif" onerror="handleImgError(this)">
+                    <img src="assets/tim_eksekutif.jpg" alt="Direktur" class="w-28 h-28 object-cover rounded-full mx-auto mb-4 border-4 border-kim-navy" onerror="resolveImage(this, 'tim_eksekutif')">
                     <h4 class="font-extrabold text-kim-navy text-lg">Azhar</h4>
                     <p class="text-xs font-semibold text-kim-emerald uppercase mt-1" data-i18n="tier2_role">Direktur (Penjabat Operasional & Legalitas)</p>
                     <p class="text-xs text-slate-500 mt-3" data-i18n="tier2_desc">Bertanggung jawab atas tata kelola legalitas, perizinan berusaha, serta eksekusi operasional korporasi.</p>
@@ -296,7 +296,7 @@
 
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
                     <div class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold mb-3" data-i18n="tier3_badge">TINGKAT III • OPERASIONAL & LOGISTIK</div>
-                    <img src="assets/gudang_operasional.jpg" alt="Divisi Operasional" class="w-28 h-28 object-cover rounded-full mx-auto mb-4 border-4 border-kim-emerald" data-src="assets/gudang_operasional" onerror="handleImgError(this)">
+                    <img src="assets/gudang_operasional.jpg" alt="Divisi Operasional" class="w-28 h-28 object-cover rounded-full mx-auto mb-4 border-4 border-kim-emerald" onerror="resolveImage(this, 'gudang_operasional')">
                     <h4 class="font-extrabold text-kim-navy text-lg" data-i18n="tier3_name">Divisi Komersial & Gudang</h4>
                     <p class="text-xs font-semibold text-kim-emerald uppercase mt-1" data-i18n="tier3_role">Manajemen Rantai Pasok & Distribusi</p>
                     <p class="text-xs text-slate-500 mt-3" data-i18n="tier3_desc">Pengelolaan pengadaan komoditas, kontrol kualitas, pergudangan, dan pengiriman antar-pulau.</p>
@@ -314,28 +314,28 @@
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
-                    <img src="assets/sultanan_bulungan.jpg" alt="Trah Kesultanan Bulungan" class="w-full h-56 object-cover" data-src="assets/sultanan_bulungan" onerror="handleImgError(this)">
+                    <img src="assets/sultanan_bulungan.jpg" alt="Trah Kesultanan Bulungan" class="w-full h-56 object-cover" onerror="resolveImage(this, 'sultanan_bulungan')">
                     <div class="p-4">
                         <h4 class="font-bold text-kim-navy text-sm" data-i18n="g1_title">Warisan & Kehormatan</h4>
                         <p class="text-xs text-slate-500 mt-1" data-i18n="g1_desc">Dokumentasi adat bersama trah Kesultanan Bulungan, Kalimantan Utara.</p>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
-                    <img src="assets/tim_eksekutif.jpg" alt="Jajaran Pimpinan" class="w-full h-56 object-cover" data-src="assets/tim_eksekutif" onerror="handleImgError(this)">
+                    <img src="assets/tim_eksekutif.jpg" alt="Jajaran Pimpinan" class="w-full h-56 object-cover" onerror="resolveImage(this, 'tim_eksekutif')">
                     <div class="p-4">
                         <h4 class="font-bold text-kim-navy text-sm" data-i18n="g2_title">Sinergi Jajaran Pimpinan</h4>
                         <p class="text-xs text-slate-500 mt-1" data-i18n="g2_desc">Kunjungan kerja dan koordinasi strategis tim pendiri serta pengurus.</p>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
-                    <img src="assets/rapat_mitra.jpg" alt="Rapat Kemitraan" class="w-full h-56 object-cover" data-src="assets/rapat_mitra" onerror="handleImgError(this)">
+                    <img src="assets/rapat_mitra.jpg" alt="Rapat Kemitraan" class="w-full h-56 object-cover" onerror="resolveImage(this, 'rapat_mitra')">
                     <div class="p-4">
                         <h4 class="font-bold text-kim-navy text-sm" data-i18n="g3_title">Konsolidasi Kemitraan</h4>
                         <p class="text-xs text-slate-500 mt-1" data-i18n="g3_desc">Pembahasan pengembangan jaringan distribusi dan kerja sama B2B.</p>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
-                    <img src="assets/gudang_operasional.jpg" alt="Fasilitas Gudang" class="w-full h-56 object-cover" data-src="assets/gudang_operasional" onerror="handleImgError(this)">
+                    <img src="assets/gudang_operasional.jpg" alt="Fasilitas Gudang" class="w-full h-56 object-cover" onerror="resolveImage(this, 'gudang_operasional')">
                     <div class="p-4">
                         <h4 class="font-bold text-kim-navy text-sm" data-i18n="g4_title">Kesiapan Infrastruktur</h4>
                         <p class="text-xs text-slate-500 mt-1" data-i18n="g4_desc">Peninjauan fasilitas gudang penyimpanan dan pusat distribusi komoditas.</p>
@@ -770,23 +770,42 @@
         }
     </script>
 
+    <!-- SMART IMAGE RESOLVER (Handles local / GitHub Pages / raw fallback / extensions) -->
     <script>
-        const imgExts = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG'];
-        function handleImgError(img) {
-            let idx = parseInt(img.getAttribute('data-ext-idx') || '0', 10);
-            const base = img.getAttribute('data-src');
-            if (!base) {
-                img.style.display = 'none';
-                return;
+        const candidatePaths = (base) => {
+            const exts = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG'];
+            const list = [];
+            exts.forEach(ext => {
+                list.push(`assets/${base}${ext}`);
+                list.push(`./assets/${base}${ext}`);
+                list.push(`/pt-kim/assets/${base}${ext}`);
+                list.push(`https://raw.githubusercontent.com/koinkaltaradihati/pt-kim/main/assets/${base}${ext}`);
+            });
+            return list;
+        };
+
+        function resolveImage(img, base) {
+            if (!img.dataset.candidates) {
+                img.dataset.candidates = JSON.stringify(candidatePaths(base));
+                img.dataset.candIdx = "0";
             }
-            idx += 1;
-            if (idx < imgExts.length) {
-                img.setAttribute('data-ext-idx', idx);
-                img.src = base + imgExts[idx];
+            const candidates = JSON.parse(img.dataset.candidates);
+            let idx = parseInt(img.dataset.candIdx, 10) + 1;
+            if (idx < candidates.length) {
+                img.dataset.candIdx = String(idx);
+                img.src = candidates[idx];
             } else {
-                img.style.display = 'none';
+                img.style.visibility = 'hidden';
             }
         }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('img').forEach(img => {
+                if (img.complete && img.naturalWidth === 0 && img.getAttribute('onerror')) {
+                    img.dispatchEvent(new Event('error'));
+                }
+            });
+        });
     </script>
 </body>
 </html>
