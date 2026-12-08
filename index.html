@@ -1,811 +1,780 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PT Komunitas Indonesia Maju (KIM) | Membangun Negeri Bersama</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        kim: {
-                            navy: '#0B2545',
-                            blue: '#134074',
-                            green: '#16A34A',
-                            emerald: '#059669',
-                            gold: '#D4AF37',
-                            light: '#F8FAFC'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .hero-gradient {
-            background: linear-gradient(135deg, #0B2545 0%, #134074 60%, #0F5132 100%);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Komunitas Indonesia Maju (KIM) | Perdagangan Besar & Distribusi Komoditas</title>
+  <meta name="description" content="PT Komunitas Indonesia Maju (KIM) — Mitra resmi perdagangan besar pangan, agribisnis, hasil perikanan, dan material konstruksi lintas pulau di Indonesia." />
+  <link rel="icon" href="logo.jpg" type="image/jpeg" />
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-light: #152a47;
+      --gold: #c9a24b;
+      --gold-light: #e5c473;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header & Navbar */
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--gold);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+    .brand-text h1 {
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      display: block;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+    }
+    nav a:hover { color: var(--gold-light); }
+    .lang-switcher {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid rgba(201, 162, 75, 0.5);
+      color: #fff;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(11, 25, 44, 0.92), rgba(21, 42, 71, 0.88)), url('gudang_operasional.jpg') center/cover no-repeat;
+      color: #fff;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(201, 162, 75, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero h2 {
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin-bottom: 2rem;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.85rem 1.75rem;
+      border-radius: 6px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline {
+      border: 1px solid #fff;
+      color: #fff;
+      padding: 0.85rem 1.75rem;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* Sections */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2.75rem;
+    }
+    .section-header h3 {
+      font-size: 1.85rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .section-header .divider {
+      width: 64px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0.75rem auto 1rem;
+    }
+    .section-header p { color: var(--muted); }
+
+    /* About & Gallery Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+    .about-card {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .about-card h4 {
+      color: var(--navy);
+      font-size: 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+    .about-card ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .about-card li {
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.94rem;
+    }
+    .about-card li:last-child { border-bottom: none; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Business Lines */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--card);
+      padding: 1.75rem;
+      border-radius: 10px;
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .service-card .kbli {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--navy);
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+    .service-card h4 {
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Leadership / Struktur Pengurus */
+    .leadership-section {
+      background: linear-gradient(180deg, #eef2f7 0%, #f8fafc 100%);
+      max-width: 100%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .leadership-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.75rem;
+    }
+    .member-card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(11, 25, 44, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .member-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(11, 25, 44, 0.14);
+    }
+    .member-photo-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--navy);
+      overflow: hidden;
+      position: relative;
+    }
+    .member-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .member-info {
+      padding: 1.25rem 1.15rem 1.4rem;
+      text-align: center;
+      border-top: 3px solid var(--gold);
+      background: #fff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .member-role {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--navy);
+      padding: 0.28rem 0.7rem;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 0 auto 0.65rem;
+    }
+    .member-info h4 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .member-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Contact & Footer */
+    .contact-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 12px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      border: 1px solid var(--gold);
+    }
+    .contact-box h4 {
+      color: var(--gold-light);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    .contact-item {
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+    }
+    .contact-item strong { color: #fff; display: block; }
+    footer {
+      background: #07111e;
+      color: #94a3b8;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body>
 
-    <!-- NAVBAR -->
-    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <a href="#" class="flex items-center space-x-3">
-                    <img src="logo.jpg" alt="Logo PT KIM" class="h-12 w-auto object-contain rounded" onerror="resolveImage(this, 'logo')">
-                    <div>
-                        <span class="block font-extrabold text-kim-navy text-base sm:text-lg leading-tight tracking-tight">PT KOMUNITAS INDONESIA MAJU</span>
-                        <span class="block text-[11px] font-semibold text-kim-emerald tracking-wider uppercase" data-i18n="tagline">Membangun Negeri Bersama</span>
-                    </div>
-                </a>
-
-                <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center space-x-6 text-sm font-semibold text-slate-600">
-                    <a href="#tentang" class="hover:text-kim-navy transition" data-i18n="nav_about">Tentang Kami</a>
-                    <a href="#bisnis" class="hover:text-kim-navy transition" data-i18n="nav_business">Bidang Usaha</a>
-                    <a href="#pimpinan" class="hover:text-kim-navy transition" data-i18n="nav_leadership">Pimpinan & Struktur</a>
-                    <a href="#galeri" class="hover:text-kim-navy transition" data-i18n="nav_gallery">Galeri</a>
-                    <a href="#legalitas" class="hover:text-kim-navy transition" data-i18n="nav_legal">Legalitas</a>
-                    
-                    <!-- Multi-Language Selector -->
-                    <div class="relative">
-                        <select id="langSelectDesktop" onchange="changeLanguage(this.value)" aria-label="Select Language" class="appearance-none bg-slate-100 border border-slate-300 text-kim-navy font-bold text-xs rounded-lg px-3 py-2 pr-7 cursor-pointer hover:border-kim-navy focus:outline-none">
-                            <option value="id">🇮🇩 ID</option>
-                            <option value="en">🇬🇧 EN</option>
-                            <option value="zh">🇨🇳 ZH</option>
-                            <option value="ar">🇸🇦 AR</option>
-                            <option value="ms">🇲🇾 MS</option>
-                        </select>
-                        <span class="pointer-events-none absolute inset-y-0 right-2 flex items-center text-xs text-slate-500">▼</span>
-                    </div>
-
-                    <a href="#kontak" class="bg-kim-navy text-white px-5 py-2.5 rounded-lg hover:bg-kim-blue transition shadow-sm" data-i18n="nav_contact">Hubungi Kami</a>
-                </nav>
-
-                <!-- Mobile Menu Button -->
-                <div class="flex items-center space-x-2 md:hidden">
-                    <select id="langSelectMobile" onchange="changeLanguage(this.value)" aria-label="Select Language" class="bg-slate-100 border border-slate-300 text-kim-navy font-bold text-xs rounded-lg px-2 py-1.5">
-                        <option value="id">🇮🇩 ID</option>
-                        <option value="en">🇬🇧 EN</option>
-                        <option value="zh">🇨🇳 ZH</option>
-                        <option value="ar">🇸🇦 AR</option>
-                        <option value="ms">🇲🇾 MS</option>
-                    </select>
-                    <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="p-2 rounded-lg text-slate-700 hover:bg-slate-100">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    </button>
-                </div>
-            </div>
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="logo.jpg" alt="Logo PT Komunitas Indonesia Maju" />
+        <div class="brand-text">
+          <h1>PT KOMUNITAS INDONESIA MAJU</h1>
+          <span data-i18n="tagline">Perdagangan Besar & Distribusi Komoditas Nasional</span>
         </div>
-        <!-- Mobile Nav -->
-        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 text-sm font-semibold">
-            <a href="#tentang" class="block py-2 text-slate-700" data-i18n="nav_about">Tentang Kami</a>
-            <a href="#bisnis" class="block py-2 text-slate-700" data-i18n="nav_business">Bidang Usaha</a>
-            <a href="#pimpinan" class="block py-2 text-slate-700" data-i18n="nav_leadership">Pimpinan & Struktur</a>
-            <a href="#galeri" class="block py-2 text-slate-700" data-i18n="nav_gallery">Galeri</a>
-            <a href="#legalitas" class="block py-2 text-slate-700" data-i18n="nav_legal">Legalitas</a>
-            <a href="#kontak" class="block py-2 text-kim-emerald font-bold" data-i18n="nav_contact">Hubungi Kami</a>
+      </a>
+      <nav>
+        <a href="#tentang" data-i18n="nav_about">Tentang Kami</a>
+        <a href="#lini-bisnis" data-i18n="nav_business">Lini Bisnis</a>
+        <a href="#pengurus" data-i18n="nav_team">Struktur Pengurus</a>
+        <a href="#kontak" data-i18n="nav_contact">Kontak</a>
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLang('id')">ID</button>
+          <button class="lang-btn" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" onclick="setLang('zh')">ZH</button>
+          <button class="lang-btn" onclick="setLang('ar')">AR</button>
+          <button class="lang-btn" onclick="setLang('ms')">MS</button>
         </div>
-    </header>
+      </nav>
+    </div>
+  </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero-gradient pt-32 pb-20 lg:pt-40 lg:pb-28 text-white relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center space-x-2 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide text-amber-300">
-                        <span>●</span>
-                        <span data-i18n="hero_badge">PERDAGANGAN UMUM • AGRIBISNIS • DISTRIBUSI NASIONAL</span>
-                    </div>
-                    <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight" data-i18n="hero_title">
-                        Mitra Strategis Rantai Pasok Pangan, Agribisnis & Komoditas Nasional
-                    </h1>
-                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl" data-i18n="hero_desc">
-                        PT Komunitas Indonesia Maju (KIM) menghadirkan solusi perdagangan besar (wholesale) dan distribusi logistik antar-pulau yang terintegrasi, legal, dan terpercaya untuk mendukung ketahanan pangan serta pembangunan nasional.
-                    </p>
-                    <div class="flex flex-wrap gap-4 pt-2">
-                        <a href="#bisnis" class="bg-kim-green hover:bg-emerald-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition" data-i18n="hero_cta1">
-                            Eksplorasi Bidang Usaha
-                        </a>
-                        <a href="#legalitas" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-7 py-3.5 rounded-xl transition" data-i18n="hero_cta2">
-                            Verifikasi Legalitas
-                        </a>
-                    </div>
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 text-xs sm:text-sm">
-                        <div>
-                            <span class="block text-xl sm:text-2xl font-extrabold text-amber-300">13 KBLI</span>
-                            <span class="text-slate-300" data-i18n="stat_kbli">Izin Usaha Resmi 2025</span>
-                        </div>
-                        <div>
-                            <span class="block text-xl sm:text-2xl font-extrabold text-emerald-300">B2B & B2G</span>
-                            <span class="text-slate-300" data-i18n="stat_b2b">Skala Grosir & Kontrak</span>
-                        </div>
-                        <div>
-                            <span class="block text-xl sm:text-2xl font-extrabold text-sky-300" data-i18n="stat_nat_val">Nasional</span>
-                            <span class="text-slate-300" data-i18n="stat_nat">Jaringan Lintas Pulau</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="bg-white p-8 rounded-3xl shadow-2xl border-4 border-amber-400/80 max-w-sm w-full text-center">
-                        <img src="logo.jpg" alt="PT Komunitas Indonesia Maju" class="w-full h-auto object-contain mx-auto mb-4" onerror="resolveImage(this, 'logo')">
-                        <div class="border-t border-slate-100 pt-4">
-                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest" data-i18n="card_reg">Badan Hukum Terdaftar</p>
-                            <p class="text-sm font-extrabold text-kim-navy mt-1">NIB: 0412260095726</p>
-                            <p class="text-xs text-slate-500 mt-0.5">SK Kemenkum RI: AHU-A144514.AH.01.30.Tahun 2026</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="badge" data-i18n="hero_badge">Berizin Resmi NIB 0412260095726 & OSS-RBA Republik Indonesia</div>
+      <h2 data-i18n="hero_title">Mitra Strategis Perdagangan Besar Pangan, Agribisnis & Komoditas Nasional</h2>
+      <p data-i18n="hero_desc">Menghubungkan rantai pasok komoditas beras, hasil pertanian, perikanan, dan material konstruksi dari sentra produksi ke jaringan distribusi antar-pulau di seluruh Indonesia.</p>
+      <div class="cta-group">
+        <a href="https://wa.me/6285710375589" target="_blank" rel="noopener" class="btn-primary" data-i18n="btn_wa">Hubungi WhatsApp Resmi</a>
+        <a href="#pengurus" class="btn-outline" data-i18n="btn_board">Lihat Struktur Pengurus</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tentang Kami -->
+  <section id="tentang">
+    <div class="section-header">
+      <h3 data-i18n="about_title">Profil & Legalitas Perusahaan</h3>
+      <div class="divider"></div>
+      <p data-i18n="about_sub">PT Komunitas Indonesia Maju (PT KIM) berkomitmen membangun ekosistem perdagangan B2B & B2G yang transparan, terukur, dan terpercaya.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h4 data-i18n="legal_heading">Identitas Korporasi</h4>
+        <ul>
+          <li><strong>Nama Badan Usaha:</strong> PT Komunitas Indonesia Maju (KIM)</li>
+          <li><strong>Nomor Induk Berusaha (NIB):</strong> 0412260095726</li>
+          <li><strong>NPWP Perusahaan:</strong> 1000 0000 1224 6678</li>
+          <li><strong>Kantor Pusat:</strong> Dusun Jetak, Desa Kedungsari, Kec. Singorojo, Kab. Kendal, Jawa Tengah</li>
+          <li><strong>Jaringan Operasional:</strong> Jawa Tengah, Jawa Timur & Kalimantan Utara (Tarakan)</li>
+          <li><strong>Sistem Perizinan:</strong> Terdaftar Resmi melalui OSS-RBA Kementerian Investasi/BKPM</li>
+        </ul>
+      </div>
+      <div class="gallery-grid">
+        <img src="sultanan_bulungan.jpg" alt="Kemitraan Strategis" />
+        <img src="rapat_mitra.jpg" alt="Rapat Koordinasi Mitra PT KIM" />
+        <img src="gudang_operasional.jpg" alt="Fasilitas Gudang & Logistik" />
+        <img src="tim_eksekutif.jpg" alt="Tim Operasional PT KIM" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Lini Bisnis -->
+  <section id="lini-bisnis">
+    <div class="section-header">
+      <h3 data-i18n="biz_title">Lini Bisnis Utama (KBLI)</h3>
+      <div class="divider"></div>
+      <p data-i18n="biz_sub">Fokus pengadaan dan distribusi grosir skala besar untuk kebutuhan industri, ritel modern, dan proyek pembangunan.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="kbli">KBLI 46311</span>
+        <h4 data-i18n="srv_1_t">Perdagangan Besar Beras</h4>
+        <p data-i18n="srv_1_d">Pengadaan langsung dari sentra penggilingan padi di Jawa Tengah untuk suplai grosir dalam dan luar pulau.</p>
+      </div>
+      <div class="service-card">
+        <span class="kbli">KBLI 46201 & 46314</span>
+        <h4 data-i18n="srv_2_t">Hasil Pertanian & Bahan Pangan</h4>
+        <p data-i18n="srv_2_d">Distribusi komoditas padi, palawija, minyak goreng curah/kemasan, serta kebutuhan pokok skala besar.</p>
+      </div>
+      <div class="service-card">
+        <span class="kbli">KBLI 46324</span>
+        <h4 data-i18n="srv_3_t">Hasil Perikanan & Kelautan</h4>
+        <p data-i18n="srv_3_d">Kemitraan rantai dingin dan perdagangan besar komoditas perikanan unggulan dari kawasan Kalimantan dan Indonesia Timur.</p>
+      </div>
+      <div class="service-card">
+        <span class="kbli">KBLI 46734</span>
+        <h4 data-i18n="srv_4_t">Material Konstruksi & Bangunan</h4>
+        <p data-i18n="srv_4_d">Suplai semen, pasir, batu, serta material infrastruktur untuk mendukung proyek pembangunan daerah dan swasta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Struktur Kepengurusan -->
+  <section id="pengurus" class="leadership-section">
+    <div class="leadership-inner">
+      <div class="section-header">
+        <h3 data-i18n="team_title">Struktur Pengurus & Dewan Pimpinan</h3>
+        <div class="divider"></div>
+        <p data-i18n="team_sub">Jajaran pimpinan strategis PT Komunitas Indonesia Maju (KIM) yang mengawal tata kelola perusahaan dan kemitraan nasional.</p>
+      </div>
+
+      <div class="team-grid">
+        <!-- 1. Presiden Komisaris -->
+        <div class="member-card">
+          <div class="member-photo-wrap">
+            <img src="Datu Rashidin H Matba.jpeg" alt="Datu Rashidin Halun Matba - Presiden Komisaris PT KIM" />
+          </div>
+          <div class="member-info">
+            <span class="member-role" data-i18n="role_preskom">Presiden Komisaris</span>
+            <h4>DATU RASHIDIN HALUN MATBA</h4>
+            <p data-i18n="desc_preskom">Pengarah Kebijakan Strategis & Pengawasan Korporasi</p>
+          </div>
         </div>
-    </section>
 
-    <!-- ABOUT & VISION MISSION -->
-    <section id="tentang" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-14 items-start">
-                <div class="space-y-5">
-                    <span class="text-xs font-extrabold uppercase tracking-widest text-kim-emerald" data-i18n="about_tag">TENTANG PERUSAHAAN</span>
-                    <h2 class="text-3xl font-extrabold text-kim-navy" data-i18n="about_title">Membangun Ekosistem Perdagangan yang Tangguh & Transparan</h2>
-                    <p class="text-slate-600 leading-relaxed" data-i18n="about_p1">
-                        <strong>PT Komunitas Indonesia Maju (KIM)</strong> adalah badan usaha perdagangan umum (General Trading) dan distribusi komoditas strategis yang berkedudukan di Kabupaten Kendal, Provinsi Jawa Tengah. Perusahaan ini beroperasi dengan landasan perizinan berbasis risiko (OSS-RBA) yang lengkap dan terintegrasi.
-                    </p>
-                    <p class="text-slate-600 leading-relaxed" data-i18n="about_p2">
-                        Kami menjembatani sentra produksi pertanian, perkebunan, perikanan, dan industri di Pulau Jawa menuju pasar distribusi antar-pulau—termasuk rute logistik strategis Jawa Tengah dan Jawa Timur menuju Kalimantan Utara—dengan standar tata kelola yang akuntabel.
-                    </p>
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 space-y-6">
-                    <div>
-                        <h3 class="text-lg font-extrabold text-kim-navy flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-kim-gold"></span>
-                            <span data-i18n="vision_title">Visi Perusahaan</span>
-                        </h3>
-                        <p class="text-slate-600 text-sm mt-2 leading-relaxed" data-i18n="vision_desc">
-                            Menjadi perusahaan perdagangan dan distribusi komoditas terkemuka di Indonesia yang tangguh, terintegrasi, dan berdaya saing tinggi dalam mendukung ketahanan pangan serta pembangunan infrastruktur nasional.
-                        </p>
-                    </div>
-                    <div class="border-t border-slate-200 pt-5">
-                        <h3 class="text-lg font-extrabold text-kim-navy flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-kim-emerald"></span>
-                            <span data-i18n="mission_title">Misi Utama</span>
-                        </h3>
-                        <ul class="mt-3 space-y-2.5 text-sm text-slate-600">
-                            <li class="flex items-start gap-2.5"><span class="text-kim-emerald font-bold">✓</span><span data-i18n="m1">Menjamin ketersediaan pasokan komoditas pangan, agribisnis, dan material konstruksi berkualitas tinggi.</span></li>
-                            <li class="flex items-start gap-2.5"><span class="text-kim-emerald font-bold">✓</span><span data-i18n="m2">Mengoptimalkan jaringan rantai pasok dan pergudangan lintas pulau secara efisien.</span></li>
-                            <li class="flex items-start gap-2.5"><span class="text-kim-emerald font-bold">✓</span><span data-i18n="m3">Menjalankan kepatuhan penuh terhadap regulasi pemerintah, perpajakan, serta standar K3L.</span></li>
-                            <li class="flex items-start gap-2.5"><span class="text-kim-emerald font-bold">✓</span><span data-i18n="m4">Membangun kemitraan jangka panjang yang saling menguntungkan dengan produsen, petani, dan mitra korporasi.</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <!-- 2. Direktur -->
+        <div class="member-card">
+          <div class="member-photo-wrap">
+            <img src="Datu Azhar.jpeg" alt="Datu Azhar - Direktur PT KIM" />
+          </div>
+          <div class="member-info">
+            <span class="member-role" data-i18n="role_dir">Direktur</span>
+            <h4>DATU AZHAR</h4>
+            <p data-i18n="desc_dir">Pimpinan Eksekutif, Operasional & Pengembangan Bisnis</p>
+          </div>
         </div>
-    </section>
 
-    <!-- BUSINESS LINES (13 KBLI) -->
-    <section id="bisnis" class="py-20 bg-slate-50 border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-kim-emerald" data-i18n="biz_tag">RUANG LINGKUP OPERASIONAL</span>
-                <h2 class="text-3xl font-extrabold text-kim-navy mt-2" data-i18n="biz_title">Empat Pilar Bisnis & 13 Klasifikasi KBLI 2025</h2>
-                <p class="text-slate-600 text-sm mt-3" data-i18n="biz_sub">Seluruh kegiatan perdagangan besar kami terdaftar resmi pada sistem OSS Kementerian Investasi/BKPM.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Pillar 1 -->
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-kim-emerald flex items-center justify-center font-extrabold text-xl mb-4">🌾</div>
-                    <h3 class="font-extrabold text-kim-navy text-lg mb-2" data-i18n="p1_title">Pangan & Agribisnis</h3>
-                    <ul class="text-xs text-slate-600 space-y-2" data-i18n="p1_list">
-                        <li>• <strong>46311</strong> — Perdagangan Besar Beras</li>
-                        <li>• <strong>46201</strong> — Padi dan Palawija</li>
-                        <li>• <strong>46319</strong> — Bahan Makanan & Minuman Pertanian</li>
-                        <li>• <strong>46314</strong> — Kopi, Teh, dan Kakao</li>
-                        <li>• <strong>46202</strong> — Buah Mengandung Minyak</li>
-                        <li>• <strong>46209 / 46207</strong> — Hasil Pertanian & Kehutanan</li>
-                    </ul>
-                </div>
-
-                <!-- Pillar 2 -->
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center font-extrabold text-xl mb-4">🐟</div>
-                    <h3 class="font-extrabold text-kim-navy text-lg mb-2" data-i18n="p2_title">Perikanan & Kelautan</h3>
-                    <ul class="text-xs text-slate-600 space-y-2" data-i18n="p2_list">
-                        <li>• <strong>46206</strong> — Perdagangan Besar Ikan dan Biota Air Hidup Lainnya</li>
-                        <li>• <strong>46324</strong> — Perdagangan Besar Hasil Perikanan dan Olahan Terkait</li>
-                    </ul>
-                </div>
-
-                <!-- Pillar 3 -->
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-extrabold text-xl mb-4">🏗️</div>
-                    <h3 class="font-extrabold text-kim-navy text-lg mb-2" data-i18n="p3_title">Material Konstruksi</h3>
-                    <ul class="text-xs text-slate-600 space-y-2" data-i18n="p3_list">
-                        <li>• <strong>46734</strong> — Perdagangan Besar Semen, Kapur, Pasir, dan Batu</li>
-                        <li>• <strong>46733</strong> — Bahan Konstruksi dari Tanah Liat, Kapur, Semen, atau Kaca</li>
-                    </ul>
-                </div>
-
-                <!-- Pillar 4 -->
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-extrabold text-xl mb-4">🌐</div>
-                    <h3 class="font-extrabold text-kim-navy text-lg mb-2" data-i18n="p4_title">Perdagangan Umum & Digital</h3>
-                    <ul class="text-xs text-slate-600 space-y-2" data-i18n="p4_list">
-                        <li>• <strong>46902</strong> — Perdagangan Besar Berbagai Macam Barang</li>
-                        <li>• <strong>46100</strong> — Perdagangan Besar Atas Dasar Balas Jasa (Fee) / Kontrak & PPMSE</li>
-                    </ul>
-                </div>
-            </div>
+        <!-- 3. Komisaris -->
+        <div class="member-card">
+          <div class="member-photo-wrap">
+            <img src="Datu_Nash.jpg" alt="Datu Nashiruddin J.A - Komisaris PT KIM" />
+          </div>
+          <div class="member-info">
+            <span class="member-role" data-i18n="role_kom1">Komisaris</span>
+            <h4>DATU NASHIRUDDIN J.A</h4>
+            <p data-i18n="desc_kom1">Pengawasan Tata Kelola & Kemitraan Kelembagaan</p>
+          </div>
         </div>
-    </section>
 
-    <!-- FOUNDER & LEADERSHIP STRUCTURE -->
-    <section id="pimpinan" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-kim-emerald" data-i18n="lead_tag">TATA KELOLA & KEPEMIMPINAN</span>
-                <h2 class="text-3xl font-extrabold text-kim-navy mt-2" data-i18n="lead_title">Pendiri & Struktur Pengurus Perusahaan</h2>
-            </div>
-
-            <!-- Founder Highlight Card -->
-            <div class="bg-gradient-to-r from-kim-navy to-kim-blue rounded-3xl p-8 sm:p-10 text-white shadow-xl mb-12 border-2 border-amber-400/60">
-                <div class="grid lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-5">
-                        <img src="sultanan_bulungan.jpg" alt="Datu Rashidin Halun Matba - Kesultanan Bulungan" class="w-full h-72 object-cover rounded-2xl border-2 border-amber-400 shadow-lg" onerror="resolveImage(this, 'sultanan_bulungan')">
-                    </div>
-                    <div class="lg:col-span-7 space-y-4">
-                        <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/40 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" data-i18n="founder_badge">
-                            Pendiri & Dewan Tertinggi Perusahaan
-                        </span>
-                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Datu Rashidin Halun Matba</h3>
-                        <p class="text-amber-200 font-semibold text-sm" data-i18n="founder_role">Pendiri Utama & Presiden Komisaris PT Komunitas Indonesia Maju (KIM)</p>
-                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed" data-i18n="founder_bio">
-                            Sebagai salah satu putra terbaik bangsa Indonesia yang berasal dari Kalimantan Utara dan merupakan trah mulia Kesultanan Bulungan, Bapak Datu Rashidin Halun Matba mendirikan PT Komunitas Indonesia Maju (KIM) dengan semangat pengabdian untuk menyatukan potensi ekonomi daerah dan nasional, memperkuat kemandirian pangan, serta membangun kemitraan strategis yang bermartabat.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Organizational Hierarchy -->
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
-                    <div class="inline-block px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold mb-3" data-i18n="tier1_badge">TINGKAT I • PENDIRI & KOMISARIS</div>
-                    <img src="sultanan_bulungan.jpg" alt="Presiden Komisaris" class="w-28 h-28 object-cover rounded-full mx-auto mb-4 border-4 border-amber-400" onerror="resolveImage(this, 'sultanan_bulungan')">
-                    <h4 class="font-extrabold text-kim-navy text-lg">Datu Rashidin Halun Matba</h4>
-                    <p class="text-xs font-semibold text-kim-emerald uppercase mt-1" data-i18n="tier1_role">Pendiri & Presiden Komisaris</p>
-                    <p class="text-xs text-slate-500 mt-3" data-i18n="tier1_desc">Pemegang visi strategis, pengawasan kebijakan tinggi, dan hubungan kelembagaan nasional.</p>
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
-                    <div class="inline-block px-3 py-1 bg-sky-100 text-sky-800 rounded-full text-xs font-bold mb-3" data-i18n="tier2_badge">TINGKAT II • DIREKSI EKSEKUTIF</div>
-                    <img src="tim_eksekutif.jpg" alt="Direktur" class="w-28 h-28 object-cover rounded-full mx-auto mb-4 border-4 border-kim-navy" onerror="resolveImage(this, 'tim_eksekutif')">
-                    <h4 class="font-extrabold text-kim-navy text-lg">Azhar</h4>
-                    <p class="text-xs font-semibold text-kim-emerald uppercase mt-1" data-i18n="tier2_role">Direktur (Penjabat Operasional & Legalitas)</p>
-                    <p class="text-xs text-slate-500 mt-3" data-i18n="tier2_desc">Bertanggung jawab atas tata kelola legalitas, perizinan berusaha, serta eksekusi operasional korporasi.</p>
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
-                    <div class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold mb-3" data-i18n="tier3_badge">TINGKAT III • OPERASIONAL & LOGISTIK</div>
-                    <img src="gudang_operasional.jpg" alt="Divisi Operasional" class="w-28 h-28 object-cover rounded-full mx-auto mb-4 border-4 border-kim-emerald" onerror="resolveImage(this, 'gudang_operasional')">
-                    <h4 class="font-extrabold text-kim-navy text-lg" data-i18n="tier3_name">Divisi Komersial & Gudang</h4>
-                    <p class="text-xs font-semibold text-kim-emerald uppercase mt-1" data-i18n="tier3_role">Manajemen Rantai Pasok & Distribusi</p>
-                    <p class="text-xs text-slate-500 mt-3" data-i18n="tier3_desc">Pengelolaan pengadaan komoditas, kontrol kualitas, pergudangan, dan pengiriman antar-pulau.</p>
-                </div>
-            </div>
+        <!-- 4. Komisaris -->
+        <div class="member-card">
+          <div class="member-photo-wrap">
+            <img src="Datu Kim.jpeg" alt="Datu Kim Matba - Komisaris PT KIM" />
+          </div>
+          <div class="member-info">
+            <span class="member-role" data-i18n="role_kom2">Komisaris</span>
+            <h4>DATU KIM MATBA</h4>
+            <p data-i18n="desc_kom2">Pengawasan Distribusi Wilayah & Hubungan Mitra</p>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- GALLERY SECTION -->
-    <section id="galeri" class="py-20 bg-slate-50 border-t border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-kim-emerald" data-i18n="gal_tag">DOKUMENTASI KORPORASI</span>
-                <h2 class="text-3xl font-extrabold text-kim-navy mt-2" data-i18n="gal_title">Galeri Kepemimpinan & Kegiatan</h2>
-            </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
-                    <img src="sultanan_bulungan.jpg" alt="Trah Kesultanan Bulungan" class="w-full h-56 object-cover" onerror="resolveImage(this, 'sultanan_bulungan')">
-                    <div class="p-4">
-                        <h4 class="font-bold text-kim-navy text-sm" data-i18n="g1_title">Warisan & Kehormatan</h4>
-                        <p class="text-xs text-slate-500 mt-1" data-i18n="g1_desc">Dokumentasi adat bersama trah Kesultanan Bulungan, Kalimantan Utara.</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
-                    <img src="tim_eksekutif.jpg" alt="Jajaran Pimpinan" class="w-full h-56 object-cover" onerror="resolveImage(this, 'tim_eksekutif')">
-                    <div class="p-4">
-                        <h4 class="font-bold text-kim-navy text-sm" data-i18n="g2_title">Sinergi Jajaran Pimpinan</h4>
-                        <p class="text-xs text-slate-500 mt-1" data-i18n="g2_desc">Kunjungan kerja dan koordinasi strategis tim pendiri serta pengurus.</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
-                    <img src="rapat_mitra.jpg" alt="Rapat Kemitraan" class="w-full h-56 object-cover" onerror="resolveImage(this, 'rapat_mitra')">
-                    <div class="p-4">
-                        <h4 class="font-bold text-kim-navy text-sm" data-i18n="g3_title">Konsolidasi Kemitraan</h4>
-                        <p class="text-xs text-slate-500 mt-1" data-i18n="g3_desc">Pembahasan pengembangan jaringan distribusi dan kerja sama B2B.</p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200">
-                    <img src="gudang_operasional.jpg" alt="Fasilitas Gudang" class="w-full h-56 object-cover" onerror="resolveImage(this, 'gudang_operasional')">
-                    <div class="p-4">
-                        <h4 class="font-bold text-kim-navy text-sm" data-i18n="g4_title">Kesiapan Infrastruktur</h4>
-                        <p class="text-xs text-slate-500 mt-1" data-i18n="g4_desc">Peninjauan fasilitas gudang penyimpanan dan pusat distribusi komoditas.</p>
-                    </div>
-                </div>
-            </div>
+  <!-- Kontak -->
+  <section id="kontak">
+    <div class="contact-box">
+      <div>
+        <h4 data-i18n="contact_title">Hubungi Kantor Pusat PT KIM</h4>
+        <div class="contact-item">
+          <strong data-i18n="lbl_addr">Alamat Kantor Pusat:</strong>
+          Dusun Jetak, Desa Kedungsari, Kec. Singorojo, Kab. Kendal, Jawa Tengah, Indonesia
         </div>
-    </section>
-
-    <!-- LEGALITY & COMPLIANCE -->
-    <section id="legalitas" class="py-20 bg-white border-t border-slate-200">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-kim-emerald" data-i18n="leg_tag">KEPATUHAN HUKUM</span>
-                <h2 class="text-3xl font-extrabold text-kim-navy mt-2" data-i18n="leg_title">Data Legalitas Resmi Perusahaan</h2>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-                <table class="w-full text-left border-collapse text-sm">
-                    <tbody class="divide-y divide-slate-200">
-                        <tr>
-                            <th class="py-4 px-6 font-bold text-kim-navy bg-slate-100/70 w-1/3" data-i18n="l_name">Nama Badan Usaha</th>
-                            <td class="py-4 px-6 font-semibold">PT KOMUNITAS INDONESIA MAJU (KIM)</td>
-                        </tr>
-                        <tr>
-                            <th class="py-4 px-6 font-bold text-kim-navy bg-slate-100/70" data-i18n="l_sk">SK Menteri Hukum RI</th>
-                            <td class="py-4 px-6">AHU-A144514.AH.01.30.Tahun 2026 (1 Desember 2026)</td>
-                        </tr>
-                        <tr>
-                            <th class="py-4 px-6 font-bold text-kim-navy bg-slate-100/70" data-i18n="l_reg">Nomor Pendaftaran AHU</th>
-                            <td class="py-4 px-6">4701011220260135</td>
-                        </tr>
-                        <tr>
-                            <th class="py-4 px-6 font-bold text-kim-navy bg-slate-100/70" data-i18n="l_nib">Nomor Induk Berusaha (NIB)</th>
-                            <td class="py-4 px-6 font-bold text-kim-emerald">0412260095726 (4 Desember 2026 — PMDN)</td>
-                        </tr>
-                        <tr>
-                            <th class="py-4 px-6 font-bold text-kim-navy bg-slate-100/70" data-i18n="l_npwp">NPWP Badan Usaha</th>
-                            <td class="py-4 px-6">1000 0000 1224 6678 (KPP Pratama Batang)</td>
-                        </tr>
-                        <tr>
-                            <th class="py-4 px-6 font-bold text-kim-navy bg-slate-100/70" data-i18n="l_env">Kepatuhan Lingkungan & Tata Ruang</th>
-                            <td class="py-4 px-6" data-i18n="l_env_val">Terverifikasi OSS-RBA (SPPL, Pernyataan Mandiri K3L & Kesesuaian Tata Ruang)</td>
-                        </tr>
-                        <tr>
-                            <th class="py-4 px-6 font-bold text-kim-navy bg-slate-100/70" data-i18n="l_addr">Alamat Kantor Pusat</th>
-                            <td class="py-4 px-6">Dekat Jetak, RT. 003 / RW. 005, Desa Kedungsari, Kec. Singorojo, Kab. Kendal, Jawa Tengah 51382</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <div class="contact-item">
+          <strong data-i18n="lbl_phone">Telepon & WhatsApp Bisnis:</strong>
+          <a href="https://wa.me/6285710375589" target="_blank" rel="noopener">+62 857-1037-5589</a>
         </div>
-    </section>
-
-    <!-- CONTACT & FOOTER -->
-    <footer id="kontak" class="bg-kim-navy text-white pt-16 pb-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-white/15">
-                <div class="space-y-4">
-                    <h3 class="text-xl font-extrabold">PT KOMUNITAS INDONESIA MAJU</h3>
-                    <p class="text-xs text-amber-300 font-bold tracking-wider uppercase" data-i18n="tagline">Membangun Negeri Bersama</p>
-                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="foot_desc">
-                        Mitra terpercaya dalam pengadaan dan distribusi komoditas pangan, hasil pertanian, perikanan, dan material konstruksi di Indonesia.
-                    </p>
-                </div>
-                <div class="space-y-3 text-sm">
-                    <h4 class="font-bold text-amber-300 uppercase tracking-wider text-xs" data-i18n="foot_hq">Kantor Pusat</h4>
-                    <p class="text-slate-300">Dekat Jetak, RT. 003 / RW. 005, Desa Kedungsari, Kec. Singorojo, Kab. Kendal, Provinsi Jawa Tengah 51382</p>
-                    <p class="text-slate-300">Coordinates: -7.090277, 110.229760</p>
-                </div>
-                <div class="space-y-3 text-sm">
-                    <h4 class="font-bold text-amber-300 uppercase tracking-wider text-xs" data-i18n="foot_contact">Kontak & Kemitraan</h4>
-                    <p class="text-slate-300">WhatsApp: <a href="https://wa.me/6285710375589" class="text-emerald-300 font-bold hover:underline">+62 857-1037-5589</a></p>
-                    <p class="text-slate-300">Email: <a href="mailto:komunitasindonesiamaju@legabis.com" class="text-sky-300 hover:underline">komunitasindonesiamaju@legabis.com</a></p>
-                    <div class="pt-2">
-                        <a href="https://wa.me/6285710375589?text=Halo%20PT%20Komunitas%20Indonesia%20Maju,%20kami%20ingin%20berdiskusi%20terkait%20kerja%20sama." target="_blank" class="inline-block bg-kim-green hover:bg-emerald-600 text-white font-bold px-5 py-2.5 rounded-lg text-xs transition" data-i18n="foot_wa">
-                            Hubungi via WhatsApp
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400">
-                <p>&copy; 2026 PT Komunitas Indonesia Maju (KIM). All Rights Reserved.</p>
-                <p class="mt-2 sm:mt-0">NIB: 0412260095726 • SK Kemenkum RI: AHU-A144514.AH.01.30.Tahun 2026</p>
-            </div>
+        <div class="contact-item">
+          <strong>Website Resmi:</strong>
+          https://ptkim.pp.ua
         </div>
-    </footer>
+      </div>
+      <div>
+        <h4 data-i18n="partner_title">Kemitraan Pengadaan & Distribusi</h4>
+        <p style="color:#cbd5e1; font-size:0.94rem; margin-bottom:1.25rem;" data-i18n="partner_desc">
+          Kami terbuka untuk kerja sama kontrak suplai komoditas pangan, pengadaan material proyek, serta distribusi antar-pulau bersama mitra swasta maupun instansi.
+        </p>
+        <a href="https://wa.me/6285710375589?text=Halo%20PT%20Komunitas%20Indonesia%20Maju%2C%20saya%20ingin%20berkonsultasi%20mengenai%20kemitraan%20komoditas." target="_blank" rel="noopener" class="btn-primary" data-i18n="btn_consult">Ajukan Penawaran Kemitraan</a>
+      </div>
+    </div>
+  </section>
 
-    <!-- MULTI-LANGUAGE SCRIPT (ID / EN / ZH / AR / MS) -->
-    <script>
-        const translations = {
-            en: {
-                tagline: "Building the Nation Together",
-                nav_about: "About Us",
-                nav_business: "Business Lines",
-                nav_leadership: "Leadership",
-                nav_gallery: "Gallery",
-                nav_legal: "Legality",
-                nav_contact: "Contact Us",
-                hero_badge: "GENERAL TRADING • AGRIBUSINESS • NATIONAL DISTRIBUTION",
-                hero_title: "Strategic Partner for National Food Supply Chain, Agribusiness & Commodities",
-                hero_desc: "PT Komunitas Indonesia Maju (KIM) provides integrated, legally compliant, and reliable wholesale trading and inter-island logistics distribution to support national food security and infrastructure development.",
-                hero_cta1: "Explore Business Lines",
-                hero_cta2: "Verify Corporate Legality",
-                stat_kbli: "Official 2025 Licenses",
-                stat_b2b: "Wholesale & Contract",
-                stat_nat_val: "National",
-                stat_nat: "Inter-Island Network",
-                card_reg: "Registered Legal Entity",
-                about_tag: "ABOUT THE COMPANY",
-                about_title: "Building a Resilient & Transparent Trading Ecosystem",
-                about_p1: "<strong>PT Komunitas Indonesia Maju (KIM)</strong> is a general trading and strategic commodity distribution company domiciled in Kendal Regency, Central Java Province, operating under fully integrated Risk-Based Business Licensing (OSS-RBA).",
-                about_p2: "We bridge agricultural, plantation, fishery, and industrial production hubs in Java with inter-island distribution markets—including strategic logistics routes from Central and East Java to North Kalimantan.",
-                vision_title: "Corporate Vision",
-                vision_desc: "To become a leading, resilient, and highly competitive commodity trading and distribution enterprise in Indonesia supporting national food security and infrastructure development.",
-                mission_title: "Core Mission",
-                m1: "Ensure continuous availability of high-quality food, agribusiness, and construction material supplies.",
-                m2: "Optimize inter-island supply chain and commercial warehousing networks efficiently.",
-                m3: "Maintain full compliance with government regulations, taxation, and K3L standards.",
-                m4: "Foster mutually beneficial long-term partnerships with producers, farmers, and corporate buyers.",
-                biz_tag: "OPERATIONAL SCOPE",
-                biz_title: "Four Business Pillars & 13 Registered KBLI 2025 Classifications",
-                biz_sub: "All wholesale trading activities are officially licensed under the Ministry of Investment / BKPM OSS system.",
-                p1_title: "Food & Agribusiness",
-                p1_list: "<li>• <strong>46311</strong> — Wholesale of Rice</li><li>• <strong>46201</strong> — Paddy & Secondary Crops</li><li>• <strong>46319</strong> — Agricultural Food & Beverages</li><li>• <strong>46314</strong> — Coffee, Tea & Cocoa</li><li>• <strong>46202</strong> — Oil-Bearing Fruits</li><li>• <strong>46209 / 46207</strong> — Agricultural & Forestry Products</li>",
-                p2_title: "Fisheries & Marine",
-                p2_list: "<li>• <strong>46206</strong> — Wholesale of Live Fish & Aquatic Biota</li><li>• <strong>46324</strong> — Wholesale of Fishery & Processed Products</li>",
-                p3_title: "Construction Materials",
-                p3_list: "<li>• <strong>46734</strong> — Wholesale of Cement, Lime, Sand & Stone</li><li>• <strong>46733</strong> — Construction Materials (Clay, Lime, Cement, Glass)</li>",
-                p4_title: "General Trading & Digital",
-                p4_list: "<li>• <strong>46902</strong> — Non-Specialized Wholesale Trade</li><li>• <strong>46100</strong> — Wholesale on Fee/Contract Basis & E-Commerce (PPMSE)</li>",
-                lead_tag: "GOVERNANCE & LEADERSHIP",
-                lead_title: "Founder & Corporate Management Structure",
-                founder_badge: "Founder & Supreme Board of the Company",
-                founder_role: "Principal Founder & President Commissioner of PT Komunitas Indonesia Maju (KIM)",
-                founder_bio: "As one of Indonesia's finest sons hailing from North Kalimantan and a noble descendant of the Sultanate of Bulungan, Mr. Datu Rashidin Halun Matba founded PT Komunitas Indonesia Maju (KIM) with a dedication to uniting regional and national economic potential, strengthening food self-reliance, and building dignified strategic partnerships.",
-                tier1_badge: "TIER I • FOUNDER & COMMISSIONER",
-                tier1_role: "Founder & President Commissioner",
-                tier1_desc: "Strategic vision holder, high-level policy oversight, and national institutional relations.",
-                tier2_badge: "TIER II • EXECUTIVE BOARD",
-                tier2_role: "Director (Acting Operations & Legal)",
-                tier2_desc: "Responsible for corporate legality, business licensing compliance, and operational execution.",
-                tier3_badge: "TIER III • OPERATIONS & LOGISTICS",
-                tier3_name: "Commercial & Warehousing Division",
-                tier3_role: "Supply Chain & Distribution Management",
-                tier3_desc: "Commodity procurement, quality control, commercial warehousing, and inter-island shipping.",
-                gal_tag: "CORPORATE DOCUMENTATION",
-                gal_title: "Leadership & Activity Gallery",
-                g1_title: "Heritage & Honor",
-                g1_desc: "Cultural ceremony with the royal lineage of the Sultanate of Bulungan, North Kalimantan.",
-                g2_title: "Executive Synergy",
-                g2_desc: "Working visit and strategic coordination of the founding and management team.",
-                g3_title: "Partnership Consolidation",
-                g3_desc: "Discussions on expanding distribution networks and B2B cooperation.",
-                g4_title: "Infrastructure Readiness",
-                g4_desc: "Inspection of commercial storage warehouse and commodity distribution hub.",
-                leg_tag: "LEGAL COMPLIANCE",
-                leg_title: "Official Corporate Legality Records",
-                l_name: "Company Name",
-                l_sk: "Minister of Law RI Decree",
-                l_reg: "AHU Registration Number",
-                l_nib: "Business Identification Number (NIB)",
-                l_npwp: "Corporate Tax ID (NPWP)",
-                l_env: "Environmental & Spatial Compliance",
-                l_env_val: "OSS-RBA Verified (SPPL, K3L Self-Declaration & Spatial Plan Conformity)",
-                l_addr: "Head Office Address",
-                foot_desc: "Trusted partner in the procurement and distribution of food commodities, agricultural products, fisheries, and construction materials across Indonesia.",
-                foot_hq: "Head Office",
-                foot_contact: "Contact & Partnerships",
-                foot_wa: "Chat via WhatsApp"
-            },
-            zh: {
-                tagline: "携手共建国家",
-                nav_about: "关于我们",
-                nav_business: "业务领域",
-                nav_leadership: "领导架构",
-                nav_gallery: "企业风采",
-                nav_legal: "合法资质",
-                nav_contact: "联系我们",
-                hero_badge: "综合贸易 • 现代农业 • 印尼全国分销",
-                hero_title: "印尼国家粮食供应链、农业与大宗商品战略合作伙伴",
-                hero_desc: "PT Komunitas Indonesia Maju (KIM) 提供合法合规、高效可靠的综合大宗批发贸易与跨岛物流分销解决方案，助力国家粮食安全与基础设施建设。",
-                hero_cta1: "探索业务领域",
-                hero_cta2: "核验公司资质",
-                stat_kbli: "2025官方营业执照",
-                stat_b2b: "大宗批发与合约",
-                stat_nat_val: "覆盖全国",
-                stat_nat: "跨岛物流网络",
-                card_reg: "合法注册企业实体",
-                about_tag: "公司简介",
-                about_title: "构建稳健、透明的现代贸易生态系统",
-                about_p1: "<strong>PT Komunitas Indonesia Maju (KIM)</strong> 是一家注册于中爪哇省肯德尔县（Kendal）的综合贸易与战略大宗商品分销企业，拥有完整且通过印尼政府 OSS-RBA 系统认证的营业资质。",
-                about_p2: "我们将爪哇岛的农业、种植业、渔业及工业生产基地与跨岛分销市场紧密连接——包括从中爪哇和东爪哇通往北加里曼丹的战略物流通道。",
-                vision_title: "企业愿景",
-                vision_desc: "成为印尼领先、稳健且具高度竞争力的大宗商品贸易与分销企业，支持国家粮食安全与基础设施发展。",
-                mission_title: "核心使命",
-                m1: "保障高品质粮食、农产品及建筑材料的持续稳定供应。",
-                m2: "高效优化跨岛供应链与商业仓储网络。",
-                m3: "严格遵守政府法规、税务及职业健康安全与环境（K3L）标准。",
-                m4: "与生产商、农户及企业买家建立互利共赢的长期战略合作。",
-                biz_tag: "业务范围",
-                biz_title: "四大业务支柱与 13 项 KBLI 2025 官方许可",
-                biz_sub: "所有批发贸易活动均已在印尼投资部（BKPM）OSS 系统中正式注册。",
-                p1_title: "粮食与现代农业",
-                p1_list: "<li>• <strong>46311</strong> — 大米批发贸易</li><li>• <strong>46201</strong> — 稻谷与杂粮</li><li>• <strong>46319</strong> — 农产食品与饮料</li><li>• <strong>46314</strong> — 咖啡、茶叶与可可</li><li>• <strong>46202</strong> — 油料作物果实</li><li>• <strong>46209 / 46207</strong> — 农林产品批发</li>",
-                p2_title: "渔业与海洋产品",
-                p2_list: "<li>• <strong>46206</strong> — 活鱼及水生生物批发</li><li>• <strong>46324</strong> — 水产品及加工制品批发</li>",
-                p3_title: "建筑材料",
-                p3_list: "<li>• <strong>46734</strong> — 水泥、石灰、砂石批发</li><li>• <strong>46733</strong> — 黏土、石灰、水泥及玻璃建材</li>",
-                p4_title: "综合贸易与数字电商",
-                p4_list: "<li>• <strong>46902</strong> — 综合商品大宗批发</li><li>• <strong>46100</strong> — 佣金/合同代理批发及电子商务（PPMSE）</li>",
-                lead_tag: "公司治理与领导层",
-                lead_title: "创始人及企业管理架构",
-                founder_badge: "公司创始人兼最高董事会主席",
-                founder_role: "PT Komunitas Indonesia Maju (KIM) 主要创始人兼总裁专员",
-                founder_bio: "Datu Rashidin Halun Matba 先生是来自北加里曼丹的印尼杰出之子，也是著名的布隆岸苏丹国（Sultanate of Bulungan）王室后裔。他怀着凝聚区域与国家经济潜力、强化粮食自主权及建立尊严战略伙伴关系的崇高使命，创立了 PT Komunitas Indonesia Maju (KIM)。",
-                tier1_badge: "第一层级 • 创始人兼总裁专员",
-                tier1_role: "创始人兼总裁专员",
-                tier1_desc: "战略愿景制定者、高层政策监督及国家级机构关系统筹。",
-                tier2_badge: "第二层级 • 执行董事会",
-                tier2_role: "董事（代理运营与法务）",
-                tier2_desc: "负责公司法务合规、商业许可管理及企业日常运营执行。",
-                tier3_badge: "第三层级 • 运营与物流",
-                tier3_name: "商务与仓储部",
-                tier3_role: "供应链与分销管理",
-                tier3_desc: "大宗商品采购、质量控制、商业仓储及跨岛物流运输。",
-                gal_tag: "企业纪实",
-                gal_title: "领导层与业务活动图库",
-                g1_title: "传统与荣耀",
-                g1_desc: "与北加里曼丹布隆岸苏丹国王室后裔的传统文化盛典合影。",
-                g2_title: "管理层协同",
-                g2_desc: "创始人及管理团队的工作考察与战略协调会议。",
-                g3_title: "合作伙伴洽谈",
-                g3_desc: "探讨拓展分销网络及 B2B 商业合作。",
-                g4_title: "基础设施就绪",
-                g4_desc: "实地考察商业仓储设施与大宗商品分销中心。",
-                leg_tag: "合法合规",
-                leg_title: "公司官方合法资质档案",
-                l_name: "公司名称",
-                l_sk: "印尼法律部批准令",
-                l_reg: "AHU 注册编号",
-                l_nib: "商业识别号 (NIB)",
-                l_npwp: "公司税务登记号 (NPWP)",
-                l_env: "环境与空间规划合规",
-                l_env_val: "已通过 OSS-RBA 核验（SPPL、K3L 自我声明及空间规划合规）",
-                l_addr: "总部地址",
-                foot_desc: "印尼值得信赖的粮食商品、农产品、水产品及建筑材料采购与分销合作伙伴。",
-                foot_hq: "公司总部",
-                foot_contact: "联系方式与商务合作",
-                foot_wa: "通过 WhatsApp 联系"
-            },
-            ar: {
-                tagline: "نبني الوطن معاً",
-                nav_about: "من نحن",
-                nav_business: "مجالات الأعمال",
-                nav_leadership: "القيادة والهيكل",
-                nav_gallery: "المعرض",
-                nav_legal: "الوثائق القانونية",
-                nav_contact: "اتصل بنا",
-                hero_badge: "التجارة العامة • الأعمال الزراعية • التوزيع الوطني",
-                hero_title: "الشريك الاستراتيجي لسلسلة الإمداد الغذائي والأعمال الزراعية والسلع الوطنية",
-                hero_desc: "تقدم شركة PT Komunitas Indonesia Maju (KIM) حلولاً متكاملة وقانونية وموثوقة لتجارة الجملة والتوزيع اللوجستي بين الجزر لدعم الأمن الغذائي الوطني وتطوير البنية التحتية.",
-                hero_cta1: "استكشف مجالات الأعمال",
-                hero_cta2: "التحقق من الشرعية القانونية",
-                stat_kbli: "تراخيص رسمية 2025",
-                stat_b2b: "تجارة الجملة والعقود",
-                stat_nat_val: "وطني",
-                stat_nat: "شبكة توزيع بين الجزر",
-                card_reg: "كيان قانوني مسجل رسمياً",
-                about_tag: "عن الشركة",
-                about_title: "بناء منظومة تجارية مرنة وشفافة",
-                about_p1: "<strong>شركة PT Komunitas Indonesia Maju (KIM)</strong> هي شركة رائدة في التجارة العامة وتوزيع السلع الاستراتيجية، يقع مقرها في منطقة كيندال بمقاطعة جاوة الوسطى، وتعمل وفق نظام التراخيص القائم على المخاطر (OSS-RBA).",
-                about_p2: "نحن نربط مراكز الإنتاج الزراعي والسمكي والصناعي في جزيرة جاوة بأسواق التوزيع بين الجزر — بما في ذلك المسارات اللوجستية الاستراتيجية من جاوة الوسطى والشرقية إلى كاليمانتان الشمالية.",
-                vision_title: "رؤية الشركة",
-                vision_desc: "أن نصبح الشركة الرائدة والأكثر مرونة وتنافسية في تجارة وتوزيع السلع في إندونيسيا لدعم الأمن الغذائي الوطني وتطوير البنية التحتية.",
-                mission_title: "المهمة الأساسية",
-                m1: "ضمان التوافر المستمر لإمدادات الغذاء والأعمال الزراعية ومواد البناء عالية الجودة.",
-                m2: "تحسين شبكات سلاسل الإمداد والمستودعات التجارية بين الجزر بكفاءة عالية.",
-                m3: "الالتزام الكامل باللوائح الحكومية والضرائب ومعايير السلامة والصحة والبيئة (K3L).",
-                m4: "بناء شراكات استراتيجية طويلة الأمد ومربحة للطرفين مع المنتجين والمزارعين والشركات.",
-                biz_tag: "نطاق العمليات",
-                biz_title: "أربع ركائز للأعمال و13 تصنيفاً رسمياً (KBLI 2025)",
-                biz_sub: "جميع أنشطة تجارة الجملة مرخصة رسمياً عبر نظام وزارة الاستثمار الإندونيسية (OSS).",
-                p1_title: "الأغذية والأعمال الزراعية",
-                p1_list: "<li>• <strong>46311</strong> — تجارة الجملة للأرز</li><li>• <strong>46201</strong> — الأرز غير المقشور والمحاصيل الثانوية</li><li>• <strong>46319</strong> — المنتجات الغذائية والمشروبات الزراعية</li><li>• <strong>46314</strong> — البن والشاي والكاكاو</li><li>• <strong>46202</strong> — الفواكه الزيتية</li><li>• <strong>46209 / 46207</strong> — المنتجات الزراعية والحرجية</li>",
-                p2_title: "الثروة السمكية والبحرية",
-                p2_list: "<li>• <strong>46206</strong> — تجارة الجملة للأسماك والكائنات المائية الحية</li><li>• <strong>46324</strong> — تجارة الجملة للمنتجات السمكية والمصنعة</li>",
-                p3_title: "مواد البناء",
-                p3_list: "<li>• <strong>46734</strong> — تجارة الجملة للأسمنت والجير والرمل والحجر</li><li>• <strong>46733</strong> — مواد البناء من الطين والجير والأسمنت والزجاج</li>",
-                p4_title: "التجارة العامة والرقمية",
-                p4_list: "<li>• <strong>46902</strong> — تجارة الجملة لمختلف السلع</li><li>• <strong>46100</strong> — التجارة بالوكالة/العقود والتجارة الإلكترونية (PPMSE)</li>",
-                lead_tag: "الحوكمة والقيادة",
-                lead_title: "المؤسس والهيكل الإداري للشركة",
-                founder_badge: "المؤسس والمجلس الأعلى للشركة",
-                founder_role: "المؤسس الرئيسي ورئيس مجلس المفوضين لشركة PT Komunitas Indonesia Maju (KIM)",
-                founder_bio: "بصفته أحد خيرة أبناء إندونيسيا المنحدرين من كاليمانتان الشمالية ومن السلالة النبيلة لسلطنة بولونغان، أسس السيد داتو راشدين هالون ماتبا شركة PT Komunitas Indonesia Maju (KIM) بروح التفاني لتوحيد الإمكانات الاقتصادية الإقليمية والوطنية وتعزيز الاكتفاء الذاتي الغذائي وبناء شراكات استراتيجية راسخة.",
-                tier1_badge: "المستوى الأول • المؤسس والمفوض",
-                tier1_role: "المؤسس ورئيس مجلس المفوضين",
-                tier1_desc: "صاحب الرؤية الاستراتيجية والإشراف على السياسات العليا والعلاقات المؤسسية الوطنية.",
-                tier2_badge: "المستوى الثاني • الإدارة التنفيذية",
-                tier2_role: "المدير (القائم بأعمال العمليات والشؤون القانونية)",
-                tier2_desc: "المسؤول عن الحوكمة القانونية والتراخيص التجارية وتنفيذ العمليات المؤسسية.",
-                tier3_badge: "المستوى الثالث • العمليات والخدمات اللوجستية",
-                tier3_name: "قسم التجارة والمستودعات",
-                tier3_role: "إدارة سلسلة الإمداد والتوزيع",
-                tier3_desc: "إدارة مشتريات السلع ومراقبة الجودة والتخزين التجاري والشحن بين الجزر.",
-                gal_tag: "التوثيق المؤسسي",
-                gal_title: "معرض القيادة والأنشطة",
-                g1_title: "الإرث والشرف",
-                g1_desc: "توثيق المراسم التقليدية مع سلالة سلطنة بولونغان في كاليمانتان الشمالية.",
-                g2_title: "تآزر القيادة التنفيذية",
-                g2_desc: "زيارة عمل وتنسيق استراتيجي لفريق المؤسسين والإدارة.",
-                g3_title: "توطيد الشراكات",
-                g3_desc: "مناقشات لتوسيع شبكات التوزيع والتعاون التجاري بين الشركات.",
-                g4_title: "جاهزية البنية التحتية",
-                g4_desc: "تفقد مرافق المستودعات التجارية ومركز توزيع السلع.",
-                leg_tag: "الامتثال القانوني",
-                leg_title: "بيانات الشرعية القانونية الرسمية للشركة",
-                l_name: "اسم الكيان التجاري",
-                l_sk: "قرار وزير القانون الإندونيسي",
-                l_reg: "رقم التسجيل (AHU)",
-                l_nib: "رقم تعريف الأعمال (NIB)",
-                l_npwp: "الرقم الضريبي للشركة (NPWP)",
-                l_env: "الامتثال البيئي والتخطيط المكاني",
-                l_env_val: "معتمد من OSS-RBA (تصريح SPPL وإقرار K3L ومطابقة التخطيط المكاني)",
-                l_addr: "عنوان المقر الرئيسي",
-                foot_desc: "شريك موثوق في توريد وتوزيع السلع الغذائية والمنتجات الزراعية والأسماك ومواد البناء في إندونيسيا.",
-                foot_hq: "المقر الرئيسي",
-                foot_contact: "التواصل والشراكات",
-                foot_wa: "تواصل عبر واتساب"
-            },
-            ms: {
-                tagline: "Membangun Negeri Bersama",
-                nav_about: "Tentang Kami",
-                nav_business: "Bidang Perniagaan",
-                nav_leadership: "Kepimpinan",
-                nav_gallery: "Galeri",
-                nav_legal: "Perundangan",
-                nav_contact: "Hubungi Kami",
-                hero_badge: "PERDAGANGAN AM • AGRIBISNES • PENGEDARAN NASIONAL",
-                hero_title: "Rakan Strategik Rantaian Bekalan Makanan, Agribisnes & Komoditi Nasional",
-                hero_desc: "PT Komunitas Indonesia Maju (KIM) menyediakan penyelesaian perdagangan borong (wholesale) dan pengedaran logistik antara pulau yang bersepadu, sah di sisi undang-undang, dan dipercayai bagi menyokong keterjaminan makanan serta pembangunan negara.",
-                hero_cta1: "Terokai Bidang Perniagaan",
-                hero_cta2: "Pengesahan Perundangan",
-                stat_kbli: "Lesen Rasmi 2025",
-                stat_b2b: "Skala Borong & Kontrak",
-                stat_nat_val: "Nasional",
-                stat_nat: "Rangkaian Rentas Pulau",
-                card_reg: "Entiti Sah Berdaftar",
-                about_tag: "TENTANG SYARIKAT",
-                about_title: "Membina Ekosistem Perdagangan yang Kukuh & Telus",
-                about_p1: "<strong>PT Komunitas Indonesia Maju (KIM)</strong> ialah syarikat perdagangan am (General Trading) dan pengedaran komoditi strategik yang berpusat di Kabupaten Kendal, Provinsi Jawa Tengah, beroperasi dengan pelesenan berasaskan risiko (OSS-RBA) yang lengkap.",
-                about_p2: "Kami menghubungkan pusat pengeluaran pertanian, perladangan, perikanan, dan perindustrian di Pulau Jawa ke pasaran pengedaran antara pulau—termasuk laluan logistik strategik dari Jawa Tengah dan Jawa Timur ke Kalimantan Utara.",
-                vision_title: "Visi Syarikat",
-                vision_desc: "Menjadi syarikat perdagangan dan pengedaran komoditi terkemuka di Indonesia yang kukuh, bersepadu, dan berdaya saing tinggi dalam menyokong keterjaminan makanan serta pembangunan infrastruktur negara.",
-                mission_title: "Misi Utama",
-                m1: "Menjamin ketersediaan bekalan komoditi makanan, agribisnes, dan bahan binaan berkualiti tinggi.",
-                m2: "Mengoptimumkan rangkaian rantaian bekalan dan pergudangan rentas pulau secara cekap.",
-                m3: "Mematuhi sepenuhnya peraturan kerajaan, percukaian, serta piawaian K3L.",
-                m4: "Membina perkongsian jangka panjang yang saling menguntungkan bersama pengeluar, petani, dan rakan korporat.",
-                biz_tag: "SKOP OPERASI",
-                biz_title: "Empat Teras Perniagaan & 13 Klasifikasi KBLI 2025",
-                biz_sub: "Semua aktiviti perdagangan borong kami berdaftar secara rasmi di bawah sistem OSS Kementerian Pelaburan/BKPM.",
-                p1_title: "Makanan & Agribisnes",
-                p1_list: "<li>• <strong>46311</strong> — Perdagangan Borong Beras</li><li>• <strong>46201</strong> — Padi dan Palawija</li><li>• <strong>46319</strong> — Bahan Makanan & Minuman Pertanian</li><li>• <strong>46314</strong> — Kopi, Teh, dan Koko</li><li>• <strong>46202</strong> — Buah Mengandungi Minyak</li><li>• <strong>46209 / 46207</strong> — Hasil Pertanian & Perhutanan</li>",
-                p2_title: "Perikanan & Marin",
-                p2_list: "<li>• <strong>46206</strong> — Perdagangan Borong Ikan dan Hidupan Akuatik</li><li>• <strong>46324</strong> — Perdagangan Borong Hasil Perikanan & Produk Terproses</li>",
-                p3_title: "Bahan Binaan",
-                p3_list: "<li>• <strong>46734</strong> — Perdagangan Borong Simen, Kapur, Pasir, dan Batu</li><li>• <strong>46733</strong> — Bahan Binaan daripada Tanah Liat, Kapur, Simen, atau Kaca</li>",
-                p4_title: "Perdagangan Am & Digital",
-                p4_list: "<li>• <strong>46902</strong> — Perdagangan Borong Pelbagai Barangan</li><li>• <strong>46100</strong> — Perdagangan Borong Atas Dasar Fi / Kontrak & PPMSE</li>",
-                lead_tag: "TADBIR URUS & KEPIMPINAN",
-                lead_title: "Pengasas & Struktur Pengurusan Syarikat",
-                founder_badge: "Pengasas & Lembaga Tertinggi Syarikat",
-                founder_role: "Pengasas Utama & Presiden Pesuruhjaya PT Komunitas Indonesia Maju (KIM)",
-                founder_bio: "Sebagai salah seorang putera terbaik bangsa Indonesia yang berasal dari Kalimantan Utara dan merupakan keturunan diraja Kesultanan Bulungan, Tuan Datu Rashidin Halun Matba mengasaskan PT Komunitas Indonesia Maju (KIM) dengan semangat pengabdian untuk menyatukan potensi ekonomi serantau dan nasional, memperkukuh kemandirian makanan, serta membina perkongsian strategik yang bermaruah.",
-                tier1_badge: "PERINGKAT I • PENGASAS & PESURUHJAYA",
-                tier1_role: "Pengasas & Presiden Pesuruhjaya",
-                tier1_desc: "Pemegang visi strategik, pengawasan dasar tertinggi, dan hubungan institusi nasional.",
-                tier2_badge: "PERINGKAT II • LEMBAGA EKSEKUTIF",
-                tier2_role: "Pengarah (Pemangku Operasi & Perundangan)",
-                tier2_desc: "Bertanggungjawab terhadap tadbir urus perundangan, pelesenan perniagaan, serta pelaksanaan operasi korporat.",
-                tier3_badge: "PERINGKAT III • OPERASI & LOGISTIK",
-                tier3_name: "Bahagian Komersial & Gudang",
-                tier3_role: "Pengurusan Rantaian Bekalan & Pengedaran",
-                tier3_desc: "Pengurusan perolehan komoditi, kawalan kualiti, pergudangan, dan penghantaran antara pulau.",
-                gal_tag: "DOKUMENTASI KORPORAT",
-                gal_title: "Galeri Kepimpinan & Aktiviti",
-                g1_title: "Warisan & Kehormatan",
-                g1_desc: "Dokumentasi istiadat bersama kerabat Kesultanan Bulungan, Kalimantan Utara.",
-                g2_title: "Sinergi Barisan Kepimpinan",
-                g2_desc: "Lawatan kerja dan penyelarasan strategik pasukan pengasas serta pengurusan.",
-                g3_title: "Konsolidasi Perkongsian",
-                g3_desc: "Perbincangan pengembangan rangkaian pengedaran dan kerjasama B2B.",
-                g4_title: "Kesiapsiagaan Infrastruktur",
-                g4_desc: "Tinjauan kemudahan gudang penyimpanan dan pusat pengedaran komoditi.",
-                leg_tag: "PEMATUHAN UNDANG-UNDANG",
-                leg_title: "Rekod Perundangan Rasmi Syarikat",
-                l_name: "Nama Syarikat",
-                l_sk: "Surat Keputusan Menteri Hukum RI",
-                l_reg: "Nombor Pendaftaran AHU",
-                l_nib: "Nombor Induk Berusaha (NIB)",
-                l_npwp: "Nombor Cukai Syarikat (NPWP)",
-                l_env: "Pematuhan Alam Sekitar & Perancangan Ruang",
-                l_env_val: "Disahkan OSS-RBA (SPPL, Pengisytiharan Kendiri K3L & Kesesuaian Ruang)",
-                l_addr: "Alamat Ibu Pejabat",
-                foot_desc: "Rakan dipercayai dalam perolehan dan pengedaran komoditi makanan, hasil pertanian, perikanan, dan bahan binaan di Indonesia.",
-                foot_hq: "Ibu Pejabat",
-                foot_contact: "Hubungi & Perkongsian",
-                foot_wa: "Hubungi melalui WhatsApp"
-            }
-        };
+  <footer>
+    &copy; 2026 PT Komunitas Indonesia Maju (KIM). All Rights Reserved.
+  </footer>
 
-        const originalTexts = {};
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            originalTexts[el.getAttribute('data-i18n')] = el.innerHTML;
-        });
+  <script>
+    const translations = {
+      id: {
+        tagline: "Perdagangan Besar & Distribusi Komoditas Nasional",
+        nav_about: "Tentang Kami",
+        nav_business: "Lini Bisnis",
+        nav_team: "Struktur Pengurus",
+        nav_contact: "Kontak",
+        hero_badge: "Berizin Resmi NIB 0412260095726 & OSS-RBA Republik Indonesia",
+        hero_title: "Mitra Strategis Perdagangan Besar Pangan, Agribisnis & Komoditas Nasional",
+        hero_desc: "Menghubungkan rantai pasok komoditas beras, hasil pertanian, perikanan, dan material konstruksi dari sentra produksi ke jaringan distribusi antar-pulau di seluruh Indonesia.",
+        btn_wa: "Hubungi WhatsApp Resmi",
+        btn_board: "Lihat Struktur Pengurus",
+        about_title: "Profil & Legalitas Perusahaan",
+        about_sub: "PT Komunitas Indonesia Maju (PT KIM) berkomitmen membangun ekosistem perdagangan B2B & B2G yang transparan, terukur, dan terpercaya.",
+        legal_heading: "Identitas Korporasi",
+        biz_title: "Lini Bisnis Utama (KBLI)",
+        biz_sub: "Fokus pengadaan dan distribusi grosir skala besar untuk kebutuhan industri, ritel modern, dan proyek pembangunan.",
+        srv_1_t: "Perdagangan Besar Beras",
+        srv_1_d: "Pengadaan langsung dari sentra penggilingan padi di Jawa Tengah untuk suplai grosir dalam dan luar pulau.",
+        srv_2_t: "Hasil Pertanian & Bahan Pangan",
+        srv_2_d: "Distribusi komoditas padi, palawija, minyak goreng curah/kemasan, serta kebutuhan pokok skala besar.",
+        srv_3_t: "Hasil Perikanan & Kelautan",
+        srv_3_d: "Kemitraan rantai dingin dan perdagangan besar komoditas perikanan unggulan dari kawasan Kalimantan dan Indonesia Timur.",
+        srv_4_t: "Material Konstruksi & Bangunan",
+        srv_4_d: "Suplai semen, pasir, batu, serta material infrastruktur untuk mendukung proyek pembangunan daerah dan swasta.",
+        team_title: "Struktur Pengurus & Dewan Pimpinan",
+        team_sub: "Jajaran pimpinan strategis PT Komunitas Indonesia Maju (KIM) yang mengawal tata kelola perusahaan dan kemitraan nasional.",
+        role_preskom: "Presiden Komisaris",
+        desc_preskom: "Pengarah Kebijakan Strategis & Pengawasan Korporasi",
+        role_dir: "Direktur",
+        desc_dir: "Pimpinan Eksekutif, Operasional & Pengembangan Bisnis",
+        role_kom1: "Komisaris",
+        desc_kom1: "Pengawasan Tata Kelola & Kemitraan Kelembagaan",
+        role_kom2: "Komisaris",
+        desc_kom2: "Pengawasan Distribusi Wilayah & Hubungan Mitra",
+        contact_title: "Hubungi Kantor Pusat PT KIM",
+        lbl_addr: "Alamat Kantor Pusat:",
+        lbl_phone: "Telepon & WhatsApp Bisnis:",
+        partner_title: "Kemitraan Pengadaan & Distribusi",
+        partner_desc: "Kami terbuka untuk kerja sama kontrak suplai komoditas pangan, pengadaan material proyek, serta distribusi antar-pulau bersama mitra swasta maupun instansi.",
+        btn_consult: "Ajukan Penawaran Kemitraan"
+      },
+      en: {
+        tagline: "National Wholesale Trade & Commodity Distribution",
+        nav_about: "About Us",
+        nav_business: "Business Lines",
+        nav_team: "Board & Management",
+        nav_contact: "Contact",
+        hero_badge: "Officially Licensed under NIB 0412260095726 & OSS-RBA Indonesia",
+        hero_title: "Strategic Partner in Wholesale Food, Agribusiness & National Commodities",
+        hero_desc: "Connecting supply chains for rice, agricultural produce, fisheries, and construction materials from production hubs to inter-island distribution networks across Indonesia.",
+        btn_wa: "Official WhatsApp",
+        btn_board: "View Board Structure",
+        about_title: "Corporate Profile & Legality",
+        about_sub: "PT Komunitas Indonesia Maju (PT KIM) is committed to building a transparent, measurable, and trusted B2B & B2G trading ecosystem.",
+        legal_heading: "Corporate Identity",
+        biz_title: "Core Business Lines (KBLI)",
+        biz_sub: "Large-scale wholesale procurement and distribution for industrial, modern retail, and infrastructure needs.",
+        srv_1_t: "Wholesale Rice Trading",
+        srv_1_d: "Direct sourcing from rice milling centers in Central Java for domestic and inter-island wholesale supply.",
+        srv_2_t: "Agricultural & Staple Food Products",
+        srv_2_d: "Distribution of grains, secondary crops, bulk/packaged cooking oil, and essential food commodities.",
+        srv_3_t: "Fisheries & Marine Products",
+        srv_3_d: "Cold-chain partnerships and wholesale trading of prime fishery commodities from Kalimantan and Eastern Indonesia.",
+        srv_4_t: "Construction & Building Materials",
+        srv_4_d: "Supply of cement, sand, stone, and infrastructure materials supporting regional and private projects.",
+        team_title: "Board of Commissioners & Directors",
+        team_sub: "The strategic leadership of PT Komunitas Indonesia Maju (PT KIM) overseeing corporate governance and national partnerships.",
+        role_preskom: "President Commissioner",
+        desc_preskom: "Strategic Policy Direction & Corporate Oversight",
+        role_dir: "Director",
+        desc_dir: "Executive Leadership, Operations & Business Development",
+        role_kom1: "Commissioner",
+        desc_kom1: "Governance Oversight & Institutional Partnerships",
+        role_kom2: "Commissioner",
+        desc_kom2: "Regional Distribution Oversight & Partner Relations",
+        contact_title: "Contact PT KIM Headquarters",
+        lbl_addr: "Headquarters Address:",
+        lbl_phone: "Business Phone & WhatsApp:",
+        partner_title: "Procurement & Distribution Partnership",
+        partner_desc: "We welcome supply contracts for food commodities, project material procurement, and inter-island distribution with private and institutional partners.",
+        btn_consult: "Request Partnership Proposal"
+      },
+      zh: {
+        tagline: "全国大宗商品批发与物流分销",
+        nav_about: "关于我们",
+        nav_business: "主营业务",
+        nav_team: "管理层架构",
+        nav_contact: "联系我们",
+        hero_badge: "印度尼西亚官方 NIB 0412260095726 与 OSS-RBA 注册企业",
+        hero_title: "食品、农业与国家大宗商品批发战略合作伙伴",
+        hero_desc: "连接大米、农产品、水产品及建筑材料供应链，构建覆盖印度尼西亚全境的跨岛分销网络。",
+        btn_wa: "官方 WhatsApp 联系",
+        btn_board: "查看管理层架构",
+        about_title: "公司简介与资质",
+        about_sub: "PT Komunitas Indonesia Maju (PT KIM) 致力于打造透明、规范、值得信赖的 B2B 与 B2G 贸易体系。",
+        legal_heading: "企业基本信息",
+        biz_title: "核心业务板块 (KBLI)",
+        biz_sub: "面向工业企业、现代零售及工程建设的大规模批发采购与分销。",
+        srv_1_t: "大米大宗批发",
+        srv_1_d: "直接对接中爪哇核心碾米产区，保障本岛及跨岛大宗供应。",
+        srv_2_t: "农产品与基础食品",
+        srv_2_d: "分销粮食作物、散装/包装食用油及各类大宗民生食品。",
+        srv_3_t: "水产与海产品贸易",
+        srv_3_d: "依托冷链合作体系，开展加里曼丹及印尼东部优质水产品大宗贸易。",
+        srv_4_t: "建筑与工程材料",
+        srv_4_d: "供应水泥、砂石及基础设施建材，服务地方及私营建设项目。",
+        team_title: "董事会与管理层架构",
+        team_sub: "PT Komunitas Indonesia Maju (PT KIM) 核心领导团队，全面统筹公司治理与全国战略合作。",
+        role_preskom: "董事长 (总裁监事)",
+        desc_preskom: "战略方针指导与企业全面监督",
+        role_dir: "董事总经理",
+        desc_dir: "执行管理、日常运营与业务拓展",
+        role_kom1: "监事",
+        desc_kom1: "公司治理监督与机构合作",
+        role_kom2: "监事",
+        desc_kom2: "区域分销监督与合作伙伴关系",
+        contact_title: "联系 PT KIM 总部",
+        lbl_addr: "总部地址：",
+        lbl_phone: "商务电话与 WhatsApp：",
+        partner_title: "采购与分销合作",
+        partner_desc: "欢迎各类企业与机构洽谈食品大宗供应合同、工程物资采购及跨岛物流分销合作。",
+        btn_consult: "提交合作咨询"
+      },
+      ar: {
+        tagline: "تجارة الجملة وتوزيع السلع الوطنية",
+        nav_about: "من نحن",
+        nav_business: "قطاعات الأعمال",
+        nav_team: "الهيكل الإداري",
+        nav_contact: "اتصل بنا",
+        hero_badge: "مرخصة رسمياً بموجب NIB 0412260095726 و OSS-RBA إندونيسيا",
+        hero_title: "شريك استراتيجي في تجارة الجملة للأغذية والأعمال الزراعية والسلع الوطنية",
+        hero_desc: "ربط سلاسل إمداد الأرز والمنتجات الزراعية والثروة السمكية ومواد البناء من مراكز الإنتاج إلى شبكات التوزيع بين الجزر في جميع أنحاء إندونيسيا.",
+        btn_wa: "تواصل عبر واتساب الرسمي",
+        btn_board: "عرض الهيكل الإداري",
+        about_title: "ملف الشركة والاعتماد القانوني",
+        about_sub: "تلتزم شركة PT Komunitas Indonesia Maju (PT KIM) ببناء منظومة تجارية شفافة وموثوقة للشركات والمؤسسات.",
+        legal_heading: "هوية الشركة",
+        biz_title: "قطاعات الأعمال الرئيسية (KBLI)",
+        biz_sub: "توريد وتوزيع بالجملة على نطاق واسع لتلبية احتياجات الصناعة والتجزئة الحديثة ومشاريع البنية التحتية.",
+        srv_1_t: "تجارة الأرز بالجملة",
+        srv_1_d: "توريد مباشر من مراكز طحن الأرز في جاوة الوسطى للإمداد المحلي وبين الجزر.",
+        srv_2_t: "المنتجات الزراعية والمواد الغذائية",
+        srv_2_d: "توزيع الحبوب والمحاصيل وزيت الطهي والسلع الغذائية الأساسية بكميات كبيرة.",
+        srv_3_t: "المنتجات السمكية والبحرية",
+        srv_3_d: "شراكات سلسلة التبريد وتجارة الجملة للمنتجات السمكية من كاليمانتان وشرق إندونيسيا.",
+        srv_4_t: "مواد البناء والتشييد",
+        srv_4_d: "توريد الأسمنت والرمل والحصى ومواد البنية التحتية لدعم المشاريع الإقليمية والخاصة.",
+        team_title: "مجلس المفوضين والإدارة التنفيذية",
+        team_sub: "القيادة الاستراتيجية لشركة PT Komunitas Indonesia Maju (PT KIM) المشرفة على الحوكمة والشراكات الوطنية.",
+        role_preskom: "رئيس مجلس المفوضين",
+        desc_preskom: "التوجيه الاستراتيجي والرقابة المؤسسية",
+        role_dir: "المدير التنفيذي",
+        desc_dir: "القيادة التنفيذية والعمليات وتطوير الأعمال",
+        role_kom1: "مفوض",
+        desc_kom1: "الرقابة على الحوكمة والشراكات المؤسسية",
+        role_kom2: "مفوض",
+        desc_kom2: "الإشراف على التوزيع الإقليمي وعلاقات الشركاء",
+        contact_title: "تواصل مع المقر الرئيسي لشركة PT KIM",
+        lbl_addr: "عنوان المقر الرئيسي:",
+        lbl_phone: "هاتف وواتساب الأعمال:",
+        partner_title: "شراكات التوريد والتوزيع",
+        partner_desc: "نرحب بعقود توريد السلع الغذائية ومواد المشاريع والتوزيع بين الجزر مع الشركاء من القطاعين الخاص والمؤسسي.",
+        btn_consult: "تقديم طلب شراكة"
+      },
+      ms: {
+        tagline: "Perdagangan Borong & Pengedaran Komoditi Nasional",
+        nav_about: "Tentang Kami",
+        nav_business: "Bidang Perniagaan",
+        nav_team: "Struktur Pengurusan",
+        nav_contact: "Hubungi",
+        hero_badge: "Berlesen Rasmi NIB 0412260095726 & OSS-RBA Republik Indonesia",
+        hero_title: "Rakan Strategik Perdagangan Borong Makanan, Agribisnis & Komoditi Nasional",
+        hero_desc: "Menghubungkan rantaian bekalan beras, hasil pertanian, perikanan dan bahan binaan dari pusat pengeluaran ke rangkaian pengedaran antara pulau di seluruh Indonesia.",
+        btn_wa: "Hubungi WhatsApp Rasmi",
+        btn_board: "Lihat Struktur Pengurusan",
+        about_title: "Profil & Kesahan Syarikat",
+        about_sub: "PT Komunitas Indonesia Maju (PT KIM) komited membina ekosistem perdagangan B2B & B2G yang telus dan dipercayai.",
+        legal_heading: "Identiti Korporat",
+        biz_title: "Bidang Perniagaan Utama (KBLI)",
+        biz_sub: "Perolehan dan pengedaran borong berskala besar untuk keperluan industri, peruncitan moden dan projek pembinaan.",
+        srv_1_t: "Perdagangan Borong Beras",
+        srv_1_d: "Perolehan terus dari pusat pengilangan padi di Jawa Tengah untuk bekalan borong tempatan dan antara pulau.",
+        srv_2_t: "Hasil Pertanian & Bahan Makanan",
+        srv_2_d: "Pengedaran bijirin, tanaman kontan, minyak masak pukal/pek serta barangan keperluan asas berskala besar.",
+        srv_3_t: "Hasil Perikanan & Lautan",
+        srv_3_d: "Perkongsian rantaian sejuk dan perdagangan borong komoditi perikanan dari Kalimantan dan Indonesia Timur.",
+        srv_4_t: "Bahan Binaan & Pembinaan",
+        srv_4_d: "Bekalan simen, pasir, batu serta bahan infrastruktur bagi menyokong projek pembangunan.",
+        team_title: "Struktur Pengurusan & Lembaga Pimpinan",
+        team_sub: "Barisan pimpinan strategik PT Komunitas Indonesia Maju (PT KIM) yang mengawal tadbir urus dan kerjasama nasional.",
+        role_preskom: "Presiden Pesuruhjaya",
+        desc_preskom: "Pengarah Dasar Strategik & Pengawasan Korporat",
+        role_dir: "Pengarah",
+        desc_dir: "Pimpinan Eksekutif, Operasi & Pembangunan Perniagaan",
+        role_kom1: "Pesuruhjaya",
+        desc_kom1: "Pengawasan Tadbir Urus & Perkongsian Institusi",
+        role_kom2: "Pesuruhjaya",
+        desc_kom2: "Pengawasan Pengedaran Wilayah & Hubungan Rakan Kongsi",
+        contact_title: "Hubungi Ibu Pejabat PT KIM",
+        lbl_addr: "Alamat Ibu Pejabat:",
+        lbl_phone: "Telefon & WhatsApp Perniagaan:",
+        partner_title: "Perkongsian Perolehan & Pengedaran",
+        partner_desc: "Kami mengalu-alukan kontrak bekalan komoditi makanan, perolehan bahan projek serta pengedaran antara pulau.",
+        btn_consult: "Kemukakan Cadangan Kerjasama"
+      }
+    };
 
-        function changeLanguage(lang) {
-            document.getElementById('langSelectDesktop').value = lang;
-            document.getElementById('langSelectMobile').value = lang;
-            document.documentElement.lang = lang;
-            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
-
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (lang !== 'id' && translations[lang] && translations[lang][key]) {
-                    el.innerHTML = translations[lang][key];
-                } else if (originalTexts[key]) {
-                    el.innerHTML = originalTexts[key];
-                }
-            });
-        }
-    </script>
-
-    <!-- SMART IMAGE RESOLVER (Supports root & /assets/ on koinkaltaradihati.github.io/pt-kim/) -->
-    <script>
-        const candidatePaths = (base) => {
-            const exts = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG'];
-            const prefixes = ['', './', 'assets/', './assets/', '/pt-kim/', '/pt-kim/assets/', 'https://raw.githubusercontent.com/koinkaltaradihati/pt-kim/main/', 'https://raw.githubusercontent.com/koinkaltaradihati/pt-kim/main/assets/'];
-            const list = [];
-            prefixes.forEach(p => {
-                exts.forEach(ext => {
-                    list.push(`${p}${base}${ext}`);
-                });
-            });
-            return list;
-        };
-
-        function resolveImage(img, base) {
-            if (!img.dataset.candidates) {
-                img.dataset.candidates = JSON.stringify(candidatePaths(base));
-                img.dataset.candIdx = "0";
-            }
-            const candidates = JSON.parse(img.dataset.candidates);
-            let idx = parseInt(img.dataset.candIdx, 10) + 1;
-            if (idx < candidates.length) {
-                img.dataset.candIdx = String(idx);
-                img.src = candidates[idx];
-            } else {
-                img.style.visibility = 'hidden';
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('img').forEach(img => {
-                if (img.complete && img.naturalWidth === 0 && img.getAttribute('onerror')) {
-                    img.dispatchEvent(new Event('error'));
-                }
-            });
-        });
-    </script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+      });
+      const dict = translations[lang] || translations.id;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+  </script>
 </body>
 </html>
